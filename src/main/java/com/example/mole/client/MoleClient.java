@@ -1,0 +1,20 @@
+package com.example.mole.client;
+
+import com.example.mole.ModEntities;
+import com.example.mole.MoleMod;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.render.entity.model.EntityModelLayer;
+import net.minecraft.util.Identifier;
+
+public class MoleClient implements ClientModInitializer {
+    public static final EntityModelLayer MODEL_LAYER =
+            new EntityModelLayer(Identifier.of(MoleMod.MOD_ID, "mole"), "main");
+
+    @Override
+    public void onInitializeClient() {
+        EntityModelLayerRegistry.registerModelLayer(MODEL_LAYER, MoleModel::getTexturedModelData);
+        EntityRendererRegistry.register(ModEntities.MOLE, MoleRenderer::new);
+    }
+}
